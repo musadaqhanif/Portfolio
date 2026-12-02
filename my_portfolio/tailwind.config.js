@@ -57,6 +57,8 @@ module.exports = {
       animation: {
         marquee: 'marquee var(--time, 40s) linear infinite',
         'fade-up': 'fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'fade-in': 'fade-in 0.2s ease-out both',
+        'pop-in': 'pop-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both',
       },
       keyframes: {
         marquee: {
@@ -66,6 +68,14 @@ module.exports = {
         'fade-up': {
           from: { opacity: '0', transform: 'translateY(14px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-in': {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
+        'pop-in': {
+          from: { opacity: '0', transform: 'translateY(12px) scale(0.97)' },
+          to: { opacity: '1', transform: 'translateY(0) scale(1)' },
         },
       },
     },

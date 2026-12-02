@@ -8,6 +8,11 @@ import { DefaultSeo } from 'next-seo';
 import Aos from 'aos';
 
 import Layout from '@/components/layouts/Layout';
+/* Mounted here rather than inside Layout so it survives client-side route
+   changes: the announcement is shown once per visit, on whatever page the
+   visitor happens to land on, and never again as they move around the site.
+   It renders nothing until an effect opens it, so it is safe to server-render. */
+import NotiAssistPopup from '@/components/elements/NotiAssistPopup';
 
 import '@/styles/vendor/fa.min-1.css';
 import '@/styles/vendor/fa.min-2.css';
@@ -27,6 +32,7 @@ const onest = Onest({
 const ProgressBar = dynamic(() => import('@/components/elements/ProgressBar'), {
   ssr: false,
 });
+
 
 export default function App({ Component, pageProps }) {
   useEffect(() => {
@@ -58,6 +64,7 @@ export default function App({ Component, pageProps }) {
           }}
         />
         <ProgressBar />
+        <NotiAssistPopup />
         <Layout>
           <Component {...pageProps} />
         </Layout>
