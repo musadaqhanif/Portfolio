@@ -18,6 +18,15 @@ import { RiCloseLine, RiExternalLinkLine, RiArrowRightLine } from 'react-icons/r
  */
 const STORAGE_KEY = 'notiassist-popup-seen';
 const SUPPRESSED_PATHS = ['/portfolio/notiassist'];
+
+/* Compared against the real URL, not router.pathname: the case study is served
+   by the dynamic route /portfolio/[slug], so pathname never equals the slug.
+   asPath carries the query string and a trailing slash, both of which are
+   stripped here before the comparison. */
+const isSuppressed = (asPath) => {
+  const path = asPath.split(/[?#]/)[0].replace(/\/+$/, '');
+  return SUPPRESSED_PATHS.includes(path);
+};
 const OPEN_DELAY_MS = 1600;
 
 const NotiAssistPopup = () => {
@@ -30,7 +39,7 @@ const NotiAssistPopup = () => {
 
   // Decide once, on the landing page, whether this visit gets the popup.
   useEffect(() => {
-    if (SUPPRESSED_PATHS.includes(router.pathname)) return undefined;
+    if (isSuppressed(router.asPath)) return undefined;
 
     let seen = true;
     try {
