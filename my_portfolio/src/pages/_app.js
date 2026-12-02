@@ -9,8 +9,8 @@ import Aos from 'aos';
 
 import Layout from '@/components/layouts/Layout';
 /* Mounted here rather than inside Layout so it survives client-side route
-   changes: the announcement is shown once per visit, on whatever page the
-   visitor happens to land on, and never again as they move around the site.
+   changes: the announcement is shown once per visitor, on whatever page they
+   happen to land on, and never again afterwards.
    It renders nothing until an effect opens it, so it is safe to server-render. */
 import NotiAssistPopup from '@/components/elements/NotiAssistPopup';
 

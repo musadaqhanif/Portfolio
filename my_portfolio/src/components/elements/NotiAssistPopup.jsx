@@ -5,16 +5,16 @@ import { useRouter } from 'next/router';
 import { RiCloseLine, RiExternalLinkLine, RiArrowRightLine } from 'react-icons/ri';
 
 /*
- * One NotiAssist announcement per visit.
+ * One NotiAssist announcement per person.
  *
- * The flag lives in sessionStorage, so it is scoped to the browser tab: a
- * visitor who lands on any page sees the popup once, and moving on to
- * /contact, /portfolio or anywhere else does not show it again. Closing the
- * tab and coming back later counts as a new visit, which is the point — this
- * is a launch announcement, not a one-time-ever notice.
+ * The flag lives in localStorage, so it survives closing the tab: a visitor
+ * sees the popup once, on whatever page they land on, and never again — not
+ * when they move on to /contact, and not when they come back next week.
+ * Clearing site data or switching browser is what resets it.
  *
  * It is deliberately NOT shown on the NotiAssist case study itself; a visitor
- * already reading about the product does not need to be told it exists.
+ * already reading about the product does not need to be told it exists, and
+ * the flag is left untouched there so the announcement is not silently spent.
  */
 const STORAGE_KEY = 'notiassist-popup-seen';
 const SUPPRESSED_PATHS = ['/portfolio/notiassist'];
@@ -37,13 +37,13 @@ const NotiAssistPopup = () => {
 
   const close = useCallback(() => setIsOpen(false), []);
 
-  // Decide once, on the landing page, whether this visit gets the popup.
+  // Decide once, on the landing page, whether this visitor gets the popup.
   useEffect(() => {
     if (isSuppressed(router.asPath)) return undefined;
 
     let seen = true;
     try {
-      seen = window.sessionStorage.getItem(STORAGE_KEY) === '1';
+      seen = window.localStorage.getItem(STORAGE_KEY) === '1';
     } catch {
       // Private mode or storage disabled: stay quiet rather than nagging on
       // every page view.
@@ -53,7 +53,7 @@ const NotiAssistPopup = () => {
 
     const timer = window.setTimeout(() => {
       try {
-        window.sessionStorage.setItem(STORAGE_KEY, '1');
+        window.localStorage.setItem(STORAGE_KEY, '1');
       } catch {
         /* best effort */
       }
